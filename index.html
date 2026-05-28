@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="calc_ver.css" media="(max-width: 540px)">
+    <link rel="stylesheet" href="calc_hor.css" media="(min-width: 541px)">
+    <style>
+        @media (max-width:540px) {
+            div.empty {
+                display: none;
+            }
+
+            div.vertical {
+                display: block;
+            }
+
+            div.horizontal {
+                display: none;
+            }
+        }
+
+        @media (max-width:360px) {
+            div.empty {
+                display: block;
+            }
+
+            div.vertical {
+                display: none;
+            }
+
+            div.horizontal {
+                display: none;
+            }
+        }
+
+        @media (min-width:541px) {
+            div.empty {
+                display: none;
+            }
+
+            div.vertical {
+                display: none;
+            }
+
+            div.horizontal {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="empty">
+        <p>표시할 수 없는 페이지</p>
+    </div>
+
+
+    <div class="vertical">
+        <div class="calculator">
+            <input type="text" class="display" id="display1" disabled value="0">
+
+            <div class="buttons">
+
+                <button class="btn e">e</button>
+                <button class="btn log">log</button>
+                <button class="btn abs">|x|</button>
+                <button class="btn backspace">⌫</button>
+
+                <button class="btn" onclick="clearAll()">CE</button>
+                <button class="btn" onclick="sqrt()"> √x</button>
+                <button class="btn" onclick="Percent()">%</button>
+                <button class="btn operator" onclick="S_operator('/')">÷</button>
+
+                <button class="btn numbers" onclick="N_append('7')">7</button>
+                <button class="btn numbers" onclick="N_append('8')">8</button>
+                <button class="btn numbers" onclick="N_append('9')">9</button>
+                <button class="btn operator" onclick="S_operator('*')">×</button>
+
+                <button class="btn numbers" onclick="N_append('4')">4</button>
+                <button class="btn numbers" onclick="N_append('5')">5</button>
+                <button class="btn numbers" onclick="N_append('6')">6</button>
+                <button class="btn operator" onclick="S_operator('-')">−</button>
+
+                <button class="btn numbers" onclick="N_append('1')">1</button>
+                <button class="btn numbers" onclick="N_append('2')">2</button>
+                <button class="btn numbers" onclick="N_append('3')">3</button>
+                <button class="btn operator" onclick="S_operator('+')">+</button>
+
+                <button class="btn numbers" onclick="N_append('0')">0</button>
+                <button class="btn numbers" onclick="addDot()">.</button>
+                <button class="btn numbers" onclick="ChangeSign()">+/−</button>
+                <button class="btn operator_equal" onclick="calculate()">=</button>
+
+                <button class="btn pi">π</button>
+                <button class="btn pow">x<sup>y</sup></button>
+                <button class="btn" onclick="Round2()">R2</button>
+                <button class="btn" onclick="Round0()">R0</button>
+            </div>
+            <footer>
+                <div class="footer-center">
+                    Calculator
+                </div><br><br>
+
+                <div class="footer-right">
+                    <strong>20223067 Lee_DongWon</strong>
+                </div>
+            </footer>
+        </div>
+        <p>※연노란색은 addEventListener() 사용</p>
+    </div>
+
+
+
+    <div class="horizontal">
+        <div class="calculator">
+            <input type="text" class="display" id="display2" disabled value="0">
+            <div class="buttons">
+                <!-- 7칸 -->
+                <button class="btn" onclick="Round2()">R2</button>
+                <button class="btn" onclick="Round0()">R0</button>
+                <button class="btn" onclick="sqrt()">√x</button>
+                <button class="btn" onclick="Percent()">%</button>
+                <button class="btn" onclick="clearAll()">CE</button>
+                <button class="btn backspace">⌫</button>
+                <button class="btn operator" onclick="S_operator('/')">÷</button>
+
+
+                <button class="btn" onclick="sinFun()">sin</button>
+                <button class="btn" onclick="cosFun()">cos</button>
+                <button class="btn" onclick="tanFun()">tan</button>
+                <button class="btn numbers" onclick="N_append('7')">7</button>
+                <button class="btn numbers" onclick="N_append('8')">8</button>
+                <button class="btn numbers" onclick="N_append('9')">9</button>
+                <button class="btn operator" onclick="S_operator('*')">×</button>
+
+
+                <button class="btn ln">ln</button>
+                <button class="btn log">log</button>
+                <button class="btn inverse">1/x</button>
+                <button class="btn numbers" onclick="N_append('4')">4</button>
+                <button class="btn numbers" onclick="N_append('5')">5</button>
+                <button class="btn numbers" onclick="N_append('6')">6</button>
+                <button class="btn operator" onclick="S_operator('-')">−</button>
+
+
+                <button class="btn epow">e<sup>x</sup></button>
+                <button class="btn pow2">x²</button>
+                <button class="btn pow">x<sup>y</sup></button>
+                <button class="btn numbers" onclick="N_append('1')">1</button>
+                <button class="btn numbers" onclick="N_append('2')">2</button>
+                <button class="btn numbers" onclick="N_append('3')">3</button>
+                <button class="btn operator" onclick="S_operator('+')">+</button>
+
+
+                <button class="btn abs">|x|</button>
+                <button class="btn pi">π</button>
+                <button class="btn e">e</button>
+                <button class="btn numbers" onclick="ChangeSign()">+/−</button>
+                <button class="btn numbers" onclick="N_append('0')">0</button>
+                <button class="btn numbers" onclick="addDot()">.</button>
+                <button class="btn operator_equal" onclick="calculate()">=</button>
+            </div>
+
+            <footer>
+                <div class="footer-center">
+                    Calculator
+                </div><br><br>
+
+                <div class="footer-right">
+                    <strong>20223067 Lee_DongWon</strong>
+                </div>
+            </footer>
+        </div>
+        <p>※연노란색은 addEventListener() 사용</p>
+    </div>
+    <script src="main_complete.js"></script>
+</body>
+</html>

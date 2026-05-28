@@ -1,0 +1,98 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: white;
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  background-color: #f6f6f6;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  padding: 50px;
+  position: relative;
+}
+
+.display {
+  width: calc(100% - 20px);
+  margin-bottom: 10px;
+  padding: calc(10px + 0.5vw);
+  font-size: 30px;
+  text-align: right;
+  border: none;
+  background-color: white;
+  border: 3px solid #999999;
+  font-size: calc(1.5rem + 1vw);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: calc(5px + 0.2vw);
+}
+
+.btn {
+  padding: calc(10px + 0.5vw);
+  font-size: calc(1.5rem + 0.3vw);
+  border: 1px solid #cccccc;
+  background-color: #f0f0f0;
+}
+
+.btn:hover {
+  background-color: #dcdcdc;
+}
+
+.btn:active {
+  background-color: #a9a9a9;
+}
+
+.operator {
+  background-color: #777777;
+}
+
+.operator_equal {
+  background-color: #44dd44;
+}
+
+.numbers {
+  background-color: #fdfdfd;
+}
+
+.empty {
+  color: transparent;
+}
+
+footer {
+  margin-top: auto;
+  position: relative;
+}
+
+.footer-center {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+}
+
+.footer-right {
+  text-align: right;
+  margin-top: 5px;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 16px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #4A90E2;
+}
+
+
+.abs, .pi, .e, .backspace, .log, .ln, .epow, .inverse, .pow, .pow2{
+  background-color: #ffe4b5;  /* 연한 노랑 */
+}
